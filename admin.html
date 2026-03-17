@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chatbot Admin Panel</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Admin specific styles added here for simplicity */
+        body { align-items: flex-start; padding-top: 50px; }
+        .qa-list { margin-top: 20px; }
+        .qa-item { 
+            background: var(--bg-color); 
+            border: 1px solid var(--border-color); 
+            padding: 15px; 
+            border-radius: 8px; 
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .qa-content { flex: 1; }
+        .qa-actions { display: flex; gap: 10px; }
+        .tag { background: var(--primary-color); color: white; padding: 2px 8px; border-radius: 12px; font-size: 0.8rem; margin-left: 5px; }
+    </style>
+</head>
+<body>
+    <div class="admin-container" id="login-container">
+        <div class="admin-header">
+            <h2>تسجيل الدخول للإدارة</h2>
+        </div>
+        <div class="form-group">
+            <label>كلمة المرور:</label>
+            <input type="password" id="admin-pass" placeholder="أدخل كلمة المرور (admin)">
+        </div>
+        <button class="btn btn-primary" onclick="login()">دخول</button>
+    </div>
+
+    <div class="admin-container" id="dashboard-container" style="display: none;">
+        <div class="admin-header">
+            <h2>لوحة تحكم المساعد الذكي</h2>
+            <div>
+                <button class="btn btn-danger" onclick="logout()"><i class="fas fa-sign-out-alt"></i> خروج</button>
+                <a href="index.html" class="btn btn-primary" style="text-decoration: none;"><i class="fas fa-home"></i> العودة للدردشة</a>
+            </div>
+        </div>
+
+        <div class="admin-panel-grid">
+            <!-- Add New QA Form -->
+            <div class="add-form">
+                <h3>إضافة سؤال وجواب جديد</h3>
+                <br>
+                <div class="form-group">
+                    <label>السؤال:</label>
+                    <input type="text" id="new-q" placeholder="مثال: كيف أسجل الدخول؟">
+                </div>
+                <div class="form-group">
+                    <label>الجواب:</label>
+                    <textarea id="new-a" rows="4" placeholder="مثال: يمكنك التسجيل عبر..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>الكلمات المفتاحية (مفصول بفاصلة):</label>
+                    <input type="text" id="new-k" placeholder="دخول, تسجيل, حساب">
+                </div>
+                <button class="btn btn-primary" onclick="addQA()"><i class="fas fa-plus"></i> إضافة</button>
+            </div>
+
+            <!-- List of QA -->
+            <div>
+                <h3>قاعدة البيانات الحالية</h3>
+                <div class="qa-list" id="qa-list">
+                    <!-- Loaded dynamically -->
+                    <div style="text-align: center; padding: 20px;">جاري التحميل...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>
